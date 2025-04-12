@@ -39,3 +39,7 @@
     `sudo systemctl status apache2`
 
 ### Step 3: Configure SELinux to Allow Apache Only on Ports 80 and 443
+
+1. Check current allowed ports for Apache:
+
+    `sudo semanage port -l | grep http_port_t`
