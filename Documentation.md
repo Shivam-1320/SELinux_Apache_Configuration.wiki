@@ -1,6 +1,6 @@
-# SELinux and Apache Configuration on Ubuntu
+# AppArmor and Apache Configuration on Ubuntu
 
-###  Step 1: Install SELinux on Ubuntu
+###  Step 1: Install AppArmor on Ubuntu
 
 1. Update the package list:
 
@@ -8,35 +8,32 @@
 
 2. Install SELinux core packages:
 
-   ` sudo apt install selinux-basics selinux-policy-default auditd -y`
+   ` sudo apt install apparmor apparmor-utils`
 
-   ![image](https://github.com/user-attachments/assets/f10cda4f-372b-4686-bf0a-9f8db60783ca)
+3. Check if AppArmor is Enabled
 
 
-3. Activate SELinux:
+   `sudo aa-status`
 
-   `sudo selinux-activate`
+   
+    ![image](https://github.com/user-attachments/assets/960bf4f3-2874-4138-b280-77fc22973c68)
 
-   ![image](https://github.com/user-attachments/assets/684ab964-81d5-4e8d-a403-c0ea397c01da)
 
 
 4. Reboot the system:
 
    `sudo reboot`
 
-5. After reboot, check SELinux status:
+5. After reboot, check status:
    
-   `sestatus`
+   `sudo aa-status`
    
-    
-    ![image](https://github.com/user-attachments/assets/70fd359d-ad1e-4da1-9027-6738f9f8a8b5)
+
+6. Disable SELinux (if installed)
+
+   > go this directory `sudo nano /etc/selinux/config `  ** SELINUX=disabled**
 
 
- >  Expected output:
-
-6.  (Optional) Set SELinux to enforcing mode:
-
-    `sudo setenforce 1`
 
 ### Step 2: Install Apache2 Web Server
 
@@ -52,17 +49,25 @@
      ![image](https://github.com/user-attachments/assets/080ecd64-b996-41a7-9082-3418bb1e3ec3)
 
 
-### Step 3: Configure SELinux to Allow Apache Only on Ports 80 and 443
+### Step 3: Make Sure AppArmor is Active at Boot
 
-1. Check current allowed ports for Apache:
+1. Edit your GRUB config:
 
-    `sudo semanage port -l | grep http_port_t`
+   `sudo nano /etc/default/grub`
 
-    ![image](https://github.com/user-attachments/assets/522cd7d1-85fe-41cb-9a35-f559786086fa)
+ Find this line  GRUB_CMDLINE_LINUX=""
 
->  Remove Other Ports from SELinux for Apache  ` sudo semanage port -d -t http_port_t -p tcp 81`
+ And change it to: GRUB_CMDLINE_LINUX="apparmor=1 security=apparmor"
 
-  ** You can repeat this for any unwanted ports**
+![image](https://github.com/user-attachments/assets/b15f3cc9-c3a7-4fb7-a046-e00aa926c184)
+
+
+
+
+
+`Reboot`
+
+
 
 > Check you are able to access your web-server on your default port 80
 
@@ -84,9 +89,10 @@
   
    `sudo systemctl restart apache2.service`
 
-3. Now check your apache server is listening on port 81 
- 
-   ![image](https://github.com/user-attachments/assets/03bca72e-9683-48da-b94a-cf4fbf7a3a53)
+ The result is somehting like this because of enforcing mode you are not able to start service 
+
+![image](https://github.com/user-attachments/assets/83f82b11-de48-4d2b-a58a-e500f14ece75)
+
 
 
   
