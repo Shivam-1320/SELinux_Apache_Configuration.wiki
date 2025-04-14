@@ -73,6 +73,11 @@ Apache will fail to start:  because of SELinux
 
 ![image](https://github.com/user-attachments/assets/ba8ac11d-ae16-4adf-8a8c-7e0b3fa8a21f)
 
+Your apache server in stop listening on another port because of selinux policy
+
+![image](https://github.com/user-attachments/assets/b746a56f-6bb4-4fc5-b101-9ffd9d07d2f8)
+
+
 To make sure it's happened because of selinux check log 
 
 `sudo sealert -a /var/log/audit/audit.log`
