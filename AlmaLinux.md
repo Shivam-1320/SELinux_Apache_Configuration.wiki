@@ -8,6 +8,8 @@
 
  ### Step 2: Ensure SELinux is Enforcing
 
+**SELinux is installed and set to enforcing by default in AlmaLinux.**
+
  
  `sestatus `     _Output should say "Current mode: enforcing"_
 
@@ -25,9 +27,11 @@ If not enforcing:
 
  `sudo setenforce 1`     _this command change selinux in enforcing mood_ 
 
-make chnage permanent you add edit config file with this command 
+make change permanent you add edit config file with this command 
 
 `sudo sed -i 's/^SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config`
+
+if you want to learn in detail about SElinux > https://www.server-world.info/en/note?os=AlmaLinux_9&p=selinux&f=1
 
 
 ***
@@ -74,6 +78,13 @@ To make sure it's happened because of selinux check log
 `sudo sealert -a /var/log/audit/audit.log`
 
 ![image](https://github.com/user-attachments/assets/adc2ec7f-da3f-4b84-9589-fff1942e31be)
+
+
+
+
+***
+
+Bonus - if you want to demonstrate this in your own setup here is the iso file of AlmaLinux Link = https://repo.almalinux.org/almalinux/9.5/isos/x86_64/AlmaLinux-9.5-x86_64-boot.iso
 
 
 
